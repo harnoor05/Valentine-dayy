@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Valentine 💖</title>
+<style>
+body{
+  margin:0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg,#ff5f8f,#ff7eb3);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+}
+
+.card{
+  width:320px;
+  background:white;
+  padding:25px;
+  border-radius:20px;
+  text-align:center;
+  box-shadow:0 15px 30px rgba(0,0,0,0.2);
+}
+
+h2{ color:#ff3b6f; }
+p{ color:#444; }
+
+.btn{
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:30px;
+  margin-top:12px;
+  font-size:16px;
+  cursor:pointer;
+}
+
+.yes{ background:#ff3b6f; color:white; }
+.no{ background:#e0e0e0; color:#333; }
+
+.hidden{ display:none; }
+
+#score{
+  font-weight:bold;
+  color:#ff3b6f;
+}
+
+.big-love{
+  font-size:26px;
+  color:#ff3b6f;
+  margin-top:10px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 1 MAIN CARD -->
+<div class="card" id="mainCard">
+  <h2>💖 Hey Arsh 😘</h2>
+  <p>Will you be my Valentine?</p>
+  <button class="btn yes" onclick="showNotEasy()">Yes 😍</button>
+  <button class="btn no" onclick="showThink()">No 🥺</button>
+</div>
+
+<!-- 2 THINK AGAIN CARD -->
+<div class="card hidden" id="thinkCard">
+  <h2>😉 Think Again...</h2>
+  <p>One more chance 💘</p>
+  <button class="btn yes" onclick="showNotEasy()">Yes 😍</button>
+  <button class="btn yes" onclick="showNotEasy()">Definitely Yes 😘</button>
+</div>
+
+<!-- 3 NOT EASY CARD -->
+<div class="card hidden" id="notEasyCard">
+  <h2>😎 Not That Easy!</h2>
+  <p>Unlock Our Love 💖</p>
+  <button class="btn yes" onclick="startQuiz()">Start Quiz 💕</button>
+</div>
+
+<!-- 4 QUIZ CARD -->
+<div class="card hidden" id="quizCard">
+  <div id="score"></div>
+  <h2>💕 Love Quiz 💕</h2>
+  <p id="question"></p>
+  <div id="options"></div>
+  <p id="result"></p>
+  <button class="btn yes hidden" id="nextBtn" onclick="nextQuestion()">Next 💖</button>
+</div>
+
+<script>
+
+const quizData = [
+{
+question:"Hum first baar kaha mile the? 💕",
+options:["Mcdonalds","Rasa","Home"],
+correct:"Mcdonalds"
+},
+{
+question:"Who said I love you first? 😘",
+options:["You","Me","Both"],
+correct:"You"
+},
+{
+question:"Sabse zyada kaun pyaar karta hai? 💕",
+options:["Noor","Arsh","Dono"],
+correct:"Arsh"
+},
+{
+question:"Mera favourite naam tumhara kya hai? 💕",
+options:["Bubu","Jaan","Mote lala"],
+correct:"Mote lala"
+},
+{
+question:"Mera favourite food kya hai? 💕",
+options:["Momos","Pizza","Malai chaap"],
+correct:"Momos"
+},
+{
+question:"Kaun zyada jealous hota hai? 😆",
+options:["Noor","Arsh","Dono"],
+correct:"Noor"
+},
+{
+question:"Main tumhari life me kya hu? 😘",
+options:["Option","Priority","Everything ❤️"],
+correct:"Everything ❤️"
+},
+{
+question:"Hmari first movie date? 😘",
+options:["Stranger Things","Conjuring","Saiyaara"],
+correct:"Saiyaara"
+}
+];
+
+let currentQuestion=0;
+let score=0;
+
+function showThink(){
+  document.getElementById("mainCard").classList.add("hidden");
+  document.getElementById("thinkCard").classList.remove("hidden");
+}
+
+function showNotEasy(){
+  document.getElementById("mainCard").classList.add("hidden");
+  document.getElementById("thinkCard").classList.add("hidden");
+  document.getElementById("notEasyCard").classList.remove("hidden");
+}
+
+function startQuiz(){
+  document.getElementById("notEasyCard").classList.add("hidden");
+  document.getElementById("quizCard").classList.remove("hidden");
+  loadQuestion();
+}
+
+function loadQuestion(){
+  const q=quizData[currentQuestion];
+  document.getElementById("question").innerText=q.question;
+  document.getElementById("score").innerText="Score: "+score;
+
+  const optionsDiv=document.getElementById("options");
+  optionsDiv.innerHTML="";
+
+  q.options.forEach(opt=>{
+    let btn=document.createElement("button");
+    btn.className="btn no";
+    btn.innerText=opt;
+    btn.onclick=()=>checkAnswer(opt);
+    optionsDiv.appendChild(btn);
+  });
+
+  document.getElementById("result").innerText="";
+  document.getElementById("nextBtn").classList.add("hidden");
+}
+
+function checkAnswer(selected){
+  const correct=quizData[currentQuestion].correct;
+
+  if(selected===correct){
+    score++;
+    document.getElementById("result").innerHTML="❤️ Correct!";
+  }else{
+    document.getElementById("result").innerHTML="❌ Wrong! Correct was: "+correct;
+  }
+
+  document.getElementById("score").innerText="Score: "+score;
+  document.getElementById("nextBtn").classList.remove("hidden");
+}
+
+function nextQuestion(){
+  currentQuestion++;
+  if(currentQuestion<quizData.length){
+    loadQuestion();
+  }else{
+    showUnlock();
+  }
+}
+
+function showUnlock(){
+  document.body.innerHTML=`
+  <div class="card">
+    <h2>🔓 You unlocked every memory 💖</h2>
+    <p>Your Score: ${score}/${quizData.length}</p>
+    <button class="btn yes" onclick="showFinal()">See Final Surprise 💘</button>
+  </div>
+  `;
+}
+
+function showFinal(){
+  document.body.innerHTML=`
+  <div class="card">
+    <div class="big-love">💖 I LOVE YOU FOREVER ARSH 💖</div>
+    <p>You are my everything 💍</p>
+  </div>
+  `;
+}
+
+</script>
+
+</body>
+</html>
